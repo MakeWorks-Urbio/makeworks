@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nextStop, stateAt } from '../src/js/scroll.js';
+import { nextStop, spring, stateAt, tuneRatio } from '../src/js/scroll.js';
 
 const pitch = 600, stops = Array.from({ length: 9 }, (_, i) => (i + 1) * pitch);
 
@@ -26,4 +26,31 @@ test('cvaknutí kolečka vede vždy na sousední zastávku, za poslední se poso
   assert.equal(nextStop(6300, points, 1), undefined);
   assert.equal(nextStop(7000, points, -1), undefined);
   assert.equal(nextStop(0, points, -1), undefined);
+});
+
+test('pohyb po cvaknutí se měkce rozjede, nepřejede cíl a do sekundy a půl dojede', () => {
+  const s = { pos: 0, v: 0, to: 480 }, path = [];
+  for (let t = 0; t < 1.5; t += 1 / 60) path.push(spring(s, 1 / 60).pos);
+  assert.ok(path[0] < 10);
+  assert.ok(path.every((p, i) => p <= 480 && (!i || p >= path[i - 1])));
+  assert.equal(s.pos, 480);
+});
+
+test('pomalá grafika sníží rozlišení, 30Hz displej ho dostane zpět', () => {
+  const weak = { ratio: 1 };
+  assert.equal(tuneRatio(weak, 0.016), false);
+  assert.equal(tuneRatio(weak, 0.033), true);
+  assert.ok(weak.ratio < 0.7 && weak.ratio >= 0.6);
+  const hz30 = { ratio: 1 };
+  tuneRatio(hz30, 0.033); tuneRatio(hz30, 0.033);
+  assert.equal(hz30.ratio, 1);
+  assert.equal(tuneRatio(hz30, 0.033), false);
+});
+
+test('když nestačí ani nejnižší rozlišení, vypnou se stíny', () => {
+  const q = { ratio: 1 };
+  tuneRatio(q, 0.2); tuneRatio(q, 0.2);
+  assert.equal(q.ratio, 0.6);
+  assert.equal(q.plain, true);
+  assert.equal(tuneRatio(q, 0.05), false);
 });

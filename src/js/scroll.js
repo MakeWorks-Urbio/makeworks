@@ -9,3 +9,21 @@ export function stateAt(y, stops, pitch, arrive) {
 
 // Nejbližší zastávka ve směru kolečka; undefined = žádná další není a stránka se posouvá běžně.
 export const nextStop = (y, points, dir) => dir > 0 ? points.find(p => p > y + 2) : y > points.at(-1) + 2 ? undefined : points.findLast(p => p < y - 2);
+
+// Kriticky tlumená pružina: měkký rozjezd i dojezd, další cvaknutí jen plynule naváže na dosavadní rychlost.
+export function spring(s, dt, w = 6.5) {
+  const x = s.pos - s.to, n = (s.v + w * x) * dt, k = Math.exp(-w * dt);
+  s.pos = s.to + (x + n) * k; s.v = (s.v - w * n) * k;
+  if (Math.abs(s.pos - s.to) < 0.4 && Math.abs(s.v) < 8) { s.pos = s.to; s.v = 0; }
+  return s;
+}
+
+// Rozlišení 3D podle naměřené doby snímku (s). Když snížení nepomohlo, brzdí něco jiného (třeba 30 Hz displej) a vrací se zpět.
+export function tuneRatio(q, frame) {
+  if (q.locked || frame < 0.021) return false;
+  if (q.before && frame < 0.037 && frame > q.before.frame * 0.93) { q.ratio = q.before.ratio; q.locked = true; return true; }
+  if (q.ratio <= 0.6) { q.plain = q.locked = true; return true; } // níž už ne, zbývá vypnout stíny
+  q.before = { ratio: q.ratio, frame };
+  q.ratio = Math.max(0.6, q.ratio * Math.max(0.6, Math.sqrt(0.014 / frame)));
+  return true;
+}

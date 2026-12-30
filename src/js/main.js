@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { LETTERS, TILES } from './letters.js';
-import { nextStop, stateAt } from './scroll.js';
+import { nextStop, spring, stateAt, tuneRatio } from './scroll.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -9,6 +9,7 @@ const mix = (a, b, k) => a + (b - a) * k;
 const smooth = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 const root = document.documentElement;
 const touch = matchMedia('(pointer: coarse)').matches;
+const mac = /Mac/.test(navigator.platform);
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- vypínač strojů ---------- */
@@ -82,7 +83,7 @@ async function start() {
   const sun = new THREE.DirectionalLight('#fff', 2.1);
   sun.position.set(-7, 9, 13);
   sun.castShadow = true;
-  sun.shadow.mapSize.setScalar(touch ? 1024 : 2048);
+  sun.shadow.mapSize.setScalar(touch || !mac ? 1024 : 2048);
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 5;
   scene.add(sun, sun.target);
 
@@ -101,12 +102,13 @@ async function start() {
   scene.add(dot);
 
   /* ---------- rozvržení: mozaika kopíruje mřížku v CSS ---------- */
-  let W = 16, portrait = false, vh = 1, stops = [], pitch = 1, ratio = Math.min(devicePixelRatio, touch ? 2 : 1.75);
+  let W = 16, portrait = false, vh = 1, stops = [], pitch = 1;
+  const quality = { ratio: Math.min(devicePixelRatio, touch ? 2 : mac ? 1.75 : 1.25) };
   const sections = $$('.stop'), hero = $('.hero'), logo = $('.brand > a');
   function layout() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     vh = h;
-    renderer.setPixelRatio(ratio);
+    renderer.setPixelRatio(quality.ratio);
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     W = H * camera.aspect; portrait = camera.aspect < 1;
@@ -168,7 +170,7 @@ async function start() {
 
   // Myš s cvakacím kolečkem mimo Mac posouvá o pevných ~100 px, na písmeno by bylo třeba mnoho cvaknutí: jedno cvaknutí = jedno písmeno.
   let step = null;
-  if (!touch && !/Mac/.test(navigator.platform)) {
+  if (!touch && !mac) {
     root.style.setProperty('--pitch', '45vh'); // touchpady a jemná kolečka jedou běžně, jen po kratší dráze
     layout();
     let last = 0, lastDir = 0, smoothAt = -1e3;
@@ -180,9 +182,9 @@ async function start() {
       const dir = Math.sign(e.deltaY), to = nextStop(step ? step.to : scrollY, [0, ...stops, $('#projekty').offsetTop], dir);
       if (to === undefined && !step) return;
       e.preventDefault();
-      if (to === undefined || (dir === lastDir && now - last < 200)) return;
+      if (to === undefined || (dir === lastDir && now - last < 160)) return;
       last = now; lastDir = dir;
-      step = { from: scrollY, to, t: 0 };
+      step = { pos: step ? step.pos : scrollY, v: step ? step.v : 0, to };
     }, { passive: false });
     for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { step = null; });
   }
@@ -190,13 +192,15 @@ async function start() {
   let y = scrollY;
   function readScroll(dt) {
     if (step) {
-      step.t = reduced.matches ? 1 : Math.min(1, step.t + dt / 0.6);
-      scrollTo({ top: mix(step.from, step.to, 1 - (1 - step.t) ** 3), behavior: 'instant' });
-      if (step.t === 1) step = null;
+      if (reduced.matches) step.pos = step.to; else spring(step, dt);
+      y = step.pos;
+      scrollTo({ top: y, behavior: 'instant' });
+      if (y === step.to) step = null;
+      return stateNow();
     }
     const target = scrollY;
     // na telefonu dojíždí scéna měkčeji, kolečko myši se vyhladí jen lehce
-    y = reduced.matches || Math.abs(target - y) > vh * 1.6 ? target : mix(y, target, 1 - Math.exp(-dt * (touch ? 13 : 20)));
+    y = reduced.matches || Math.abs(target - y) > vh * 1.6 ? target : mix(y, target, 1 - Math.exp(-dt * (touch ? 13 : mac ? 20 : 10)));
     if (jump) {
       jump.e = reduced.matches ? 1 : Math.min(1, jump.e + dt / 0.95);
       y = target;
@@ -204,7 +208,10 @@ async function start() {
       if (jump.e >= 1) jump = null;
       return s;
     }
-    const s = stateAt(y, stops, pitch, touch ? 0.92 : 0.72);
+    return stateNow();
+  }
+  function stateNow() {
+    const s = stateAt(y, stops, pitch, touch ? 0.92 : mac ? 0.72 : 0.95);
     if (reduced.matches) s.e = s.e > 0.5 ? 1 : 0;
     return s;
   }
@@ -244,13 +251,14 @@ async function start() {
 
   const works = $('#projekty');
   const timer = new THREE.Timer();
-  let slow = 0.016, time = 0, speed = running ? 1 : 0, introT = 0, vel = 0, prevY = scrollY, painted = false;
+  let slow = 0.016, frames = 0, time = 0, speed = running ? 1 : 0, introT = 0, vel = 0, prevY = scrollY, painted = false;
   function frame() {
     requestAnimationFrame(frame);
-    const dt = Math.min(0.05, timer.update().getDelta());
+    const real = timer.update().getDelta(), dt = Math.min(0.1, real);
     // když zařízení nestíhá, ubere se rozlišení místo plynulosti
-    slow = mix(slow, dt, 0.05);
-    if (painted && slow > 0.021 && ratio > 1.25) { ratio = Math.max(1.25, ratio - 0.25); slow = 0.016; layout(); }
+    slow = mix(slow, Math.min(0.5, real), 0.12);
+    if (painted && ++frames % 40 === 0 && tuneRatio(quality, slow)) { layout(); sun.castShadow = !quality.plain; }
+    renderer.shadowMap.autoUpdate = !quality.before || frames % 2 === 0; // na slabší grafice stíny jen každý druhý snímek
     const st = state = readScroll(dt);
     dom(st);
     if (focusNext && st.e === 1) { focusNext.focus({ preventScroll: true }); focusNext = null; } // až je nadpis viditelný
