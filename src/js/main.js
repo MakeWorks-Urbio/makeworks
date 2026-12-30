@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { LETTERS, TILES } from './letters.js';
-import { stateAt } from './scroll.js';
+import { nextStop, stateAt } from './scroll.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -166,8 +166,34 @@ async function start() {
     }, { passive: true });
   }
 
+  // Myš s cvakacím kolečkem mimo Mac posouvá o pevných ~100 px, na písmeno by bylo třeba mnoho cvaknutí: jedno cvaknutí = jedno písmeno.
+  let step = null;
+  if (!touch && !/Mac/.test(navigator.platform)) {
+    root.style.setProperty('--pitch', '45vh'); // touchpady a jemná kolečka jedou běžně, jen po kratší dráze
+    layout();
+    let last = 0, lastDir = 0, smoothAt = -1e3;
+    addEventListener('wheel', e => {
+      if (e.ctrlKey || !e.deltaY) return;
+      const now = performance.now(), notch = e.deltaMode === 1 || Math.abs(e.wheelDeltaY) % 120 === 0;
+      if (!notch) smoothAt = now;
+      if (now - smoothAt < 200) { step = null; return; }
+      const dir = Math.sign(e.deltaY), to = nextStop(step ? step.to : scrollY, [0, ...stops, $('#projekty').offsetTop], dir);
+      if (to === undefined && !step) return;
+      e.preventDefault();
+      if (to === undefined || (dir === lastDir && now - last < 200)) return;
+      last = now; lastDir = dir;
+      step = { from: scrollY, to, t: 0 };
+    }, { passive: false });
+    for (const t of ['pointerdown', 'keydown']) addEventListener(t, () => { step = null; });
+  }
+
   let y = scrollY;
   function readScroll(dt) {
+    if (step) {
+      step.t = reduced.matches ? 1 : Math.min(1, step.t + dt / 0.6);
+      scrollTo({ top: mix(step.from, step.to, 1 - (1 - step.t) ** 3), behavior: 'instant' });
+      if (step.t === 1) step = null;
+    }
     const target = scrollY;
     // na telefonu dojíždí scéna měkčeji, kolečko myši se vyhladí jen lehce
     y = reduced.matches || Math.abs(target - y) > vh * 1.6 ? target : mix(y, target, 1 - Math.exp(-dt * (touch ? 13 : 20)));

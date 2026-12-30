@@ -6,3 +6,6 @@ export function stateAt(y, stops, pitch, arrive) {
   if (i < 0) return { from: -1, to: -1, e: 1 };
   return { from: i - 1, to: i, e: Math.min(1, (y - (stops[i] - pitch)) / (pitch * arrive)) };
 }
+
+// Nejbližší zastávka ve směru kolečka; undefined = žádná další není a stránka se posouvá běžně.
+export const nextStop = (y, points, dir) => dir > 0 ? points.find(p => p > y + 2) : y > points.at(-1) + 2 ? undefined : points.findLast(p => p < y - 2);
