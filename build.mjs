@@ -1,6 +1,6 @@
 // Statický build: dist/ (cs), dist/en/, dist/de/. Bez frameworku, výstup se dá nahrát kamkoli.
 import { build } from 'esbuild';
-import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { site, letters, projects, langs } from './src/content.mjs';
 
 const out = 'dist';
@@ -8,6 +8,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // krátké předložky a spojky nenechávat na konci řádku
 const nb = s => esc(s).replace(/(^|[\s(])([ksvzouaiKSVZOUAI]) /g, '$1$2\u00a0');
 const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
+const logo = readFileSync('src/img/logo.svg', 'utf8').trim().replace(/<title>.*<\/title>/, '').replace(' fill="#14150f"', ' fill="currentColor" aria-hidden="true"');
 const hasFilm = existsSync('src/img/film.mp4');
 
 function page(code) {
@@ -42,7 +43,7 @@ ${Object.entries(langs).map(([c, l]) => `<link rel="alternate" hreflang="${c}" h
 
 <header class="bar">
   <div class="brand">
-    <a href="#top">makeworks</a>
+    <a href="#top" aria-label="MakeWorks – Technology &amp; Creative Studio">${logo}</a>
     <button id="power" type="button" role="switch" aria-checked="true" aria-label="${esc(t.power)}" title="${esc(t.power)}"><i></i></button>
   </div>
   <nav>
@@ -57,7 +58,7 @@ ${Object.entries(langs).map(([c, l]) => `<link rel="alternate" hreflang="${c}" h
   <div id="hero-ui">
     ${letters.map((l, i) => `<a class="tile t${i}" href="#${l.id}" data-ink="${l.ink}"><span>${nb(t.tiles[i])}</span></a>`).join('\n    ')}
     <div class="say"><div>
-      <h1>${nb(t.h1)}</h1>
+      <h1>${t.h1.split(/(?<=\.) /).map(x => `<span>${nb(x)}</span>`).join(' ')}</h1>
       <p>${nb(t.intro)}</p>
     </div></div>
   </div>
@@ -120,7 +121,7 @@ ${letters.map((l, i) => { const [h, p, a] = t.stops[i]; return `<section class="
 </main>
 
 <footer>
-  <p>© 2026 Petr Urban · IČO ${site.ico}</p>
+  <p>© 2026 MakeWorks · IČO ${site.ico}</p>
   <p><a href="https://webfotografika.cz"${ext('https:')}>webfotografika.cz</a> <a href="https://opravimpocitac.cz"${ext('https:')}>opravimpocitac.cz</a></p>
   <p>${nb(t.foot)}</p>
 </footer>

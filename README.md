@@ -1,6 +1,6 @@
 # makeworks.cz
 
-Osobní web Petra Urbana. Devět písmen MAKEWORKS jako devět funkčních 3D strojů, CS / EN / DE.
+Web značky MakeWorks. Devět písmen MAKEWORKS jako devět funkčních 3D strojů, CS / EN / DE.
 
 - `npm start` sestaví web a spustí ho na http://localhost:8090
 - `npm test` sestaví web a ověří překlady, odkazy a soubory

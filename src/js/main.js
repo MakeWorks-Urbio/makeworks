@@ -102,7 +102,7 @@ async function start() {
 
   /* ---------- rozvržení: mozaika kopíruje mřížku v CSS ---------- */
   let W = 16, portrait = false, vh = 1, stops = [], pitch = 1, ratio = Math.min(devicePixelRatio, touch ? 2 : 1.75);
-  const sections = $$('.stop'), hero = $('.hero');
+  const sections = $$('.stop'), hero = $('.hero'), logo = $('.brand > a');
   function layout() {
     const w = canvas.clientWidth, h = canvas.clientHeight;
     vh = h;
@@ -116,7 +116,7 @@ async function start() {
     mods.forEach((o, i) => {
       o.cell = cellAt(portrait || i < 4 ? i : i + 1);
       // místo pro písmeno: nahoře lišta (první řada), dole štítek
-      const top = (i < cols ? 54 : 14) * px, bottom = (portrait ? 34 : 52) * px, room = ch - top - bottom;
+      const top = (i < cols ? logo.offsetHeight + 14 : 14) * px, bottom = (portrait ? 34 : 52) * px, room = ch - top - bottom;
       o.s = Math.min(cw / 3.55, room / 4.1);
       o.dy = (bottom - top) / 2;
     });
@@ -169,8 +169,8 @@ async function start() {
   let y = scrollY;
   function readScroll(dt) {
     const target = scrollY;
-    // dotyk sleduje prst přímo, kolečko myši se jen lehce vyhladí
-    y = touch || reduced.matches || Math.abs(target - y) > vh * 1.6 ? target : mix(y, target, 1 - Math.exp(-dt * 20));
+    // na telefonu dojíždí scéna měkčeji, kolečko myši se vyhladí jen lehce
+    y = reduced.matches || Math.abs(target - y) > vh * 1.6 ? target : mix(y, target, 1 - Math.exp(-dt * (touch ? 13 : 20)));
     if (jump) {
       jump.e = reduced.matches ? 1 : Math.min(1, jump.e + dt / 0.95);
       y = target;
@@ -204,7 +204,7 @@ async function start() {
   function place(o, k, fromZero, spin, intro) {
     const c = o.cell, q = k * (2 - k), side = o.i % 2 ? 1 : -1;
     const z0 = fromZero ? 0.0001 : 1;
-    const fx = portrait ? 0 : side * W * 0.235, fy = portrait ? H * 0.2 : -H * 0.02;
+    const fx = portrait ? 0 : side * W * 0.235, fy = portrait ? H * 0.18 : -H * 0.02;
     const fs = portrait ? Math.min(W * 0.84 / 3, H * 0.44 / 4) : Math.min(W * 0.42 / 3, H * 0.8 / 4);
     o.tile.position.set(mix(c.x, 0, q), mix(c.y, 0, q), 0);
     o.tile.scale.set(mix(c.w * z0, W * 1.01, q), mix(c.h * z0, H * 1.01, q), 1);

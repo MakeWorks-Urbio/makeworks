@@ -27,6 +27,7 @@ test('stránky mají správný jazyk, hreflang a jeden h1', () => {
     assert.equal(html.match(/hreflang="(cs|en|de|x-default)" href="https/g).length, 4);
     assert.equal(html.match(/<h1/g).length, 1);
     assert.doesNotMatch(html, /undefined|\[object/);
+    assert.doesNotMatch(html, /petr(em|a)? urban/i); // web vystupuje jen pod značkou MakeWorks
   }
 });
 
