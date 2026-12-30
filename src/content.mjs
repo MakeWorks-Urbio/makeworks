@@ -57,7 +57,7 @@ export const langs = {
     work: {
       h: 'Co už běží',
       space: ['Sluneční soustava 3D', 'Planety, měsíce, sondy i nejbližší hvězdy na svých skutečných místech, právě teď. Přibližte si Prahu nebo odleťte ke galaxii v Andromedě.', 'Spustit tady', 'Otevřít v novém okně', 'Zavřít'],
-      flight: ['Letecký simulátor Evropa', 'Vzlet, klapky, podvozek a přistání nad satelitní mapou Evropy. Zatím ho ladím v dílně, veřejná verze přijde.', 'Ve vývoji'],
+      flight: ['Letecký simulátor Evropa', 'Vzlet, klapky, podvozek a přistání nad satelitní mapou Evropy. Zatím ho ladím v dílně, veřejná verze přijde. Obrázek je vizualizace toho, kam mířím.', 'Ve vývoji'],
       webs: 'Weby', visit: 'Otevřít web',
       desc: { wfg: 'Moje služba pro živnostníky a malé firmy: web, fotky a grafika od jednoho člověka.', pc: 'Můj servis počítačů pro Blansko, Boskovice a okolí.', bq: 'Pilates, jóga, reiki a masáže. Vícejazyčný web.', kw: 'Restaurace v německém Landsbergu, kde se všechno točí kolem brambor.', pw: 'Osobní web zpěvačky s diskografií a fan shopem.' },
       next: ['Další kus je na ponku.', 'Tohle místo je volné. Třeba pro ten váš.'],
@@ -66,7 +66,7 @@ export const langs = {
       h: 'Co má začít fungovat u vás?', p: 'Napište nebo zavolejte. Mluvíte rovnou s tím, kdo to udělá. Najdete mě v Olomučanech u Blanska.',
       mail: 'Napsat e-mail', call: 'Zavolat', film: 'Písmena MAKEWORKS jako stroje v pohybu',
     },
-    foot: 'Textury planet: Solar System Scope (CC BY 4.0). Snímky a video ve strojích vytvořené v Kling AI.',
+    foot: 'Textury planet: Solar System Scope (CC BY 4.0). Snímky a video ve strojích a vizualizace simulátoru vytvořené v Kling AI.',
   },
   en: {
     path: 'en/', name: 'English',
@@ -91,7 +91,7 @@ export const langs = {
     work: {
       h: 'Already running',
       space: ['Solar System 3D', 'Planets, moons, probes and the nearest stars in their true positions, right now. Zoom in on Prague or fly out to the Andromeda galaxy. The interface is in Czech.', 'Launch it here', 'Open in a new window', 'Close'],
-      flight: ['Flight Simulator Europe', 'Take-off, flaps, landing gear and touchdown over a satellite map of Europe. Still being tuned in the workshop, with a public version to come.', 'In development'],
+      flight: ['Flight Simulator Europe', 'Take-off, flaps, landing gear and touchdown over a satellite map of Europe. Still being tuned in the workshop, with a public version to come. The picture is a visualisation of where it’s heading.', 'In development'],
       webs: 'Websites', visit: 'Open website',
       desc: { wfg: 'My service for sole traders and small firms: website, photos and graphics from one person.', pc: 'My computer repair service for Blansko, Boskovice and the area.', bq: 'Pilates, yoga, reiki and massage. A multilingual website.', kw: 'A restaurant in Landsberg, Germany, where everything revolves around the potato.', pw: 'A singer’s personal website with discography and fan shop.' },
       next: ['The next piece is on the bench.', 'This spot is free. Perhaps for yours.'],
@@ -100,7 +100,7 @@ export const langs = {
       h: 'What should start working for you?', p: 'Write or call. You talk directly to the person who does the work. I’m based in Olomučany near Blansko in the Czech Republic.',
       mail: 'Send an email', call: 'Call', film: 'The MAKEWORKS letters as machines in motion',
     },
-    foot: 'Planet textures: Solar System Scope (CC BY 4.0). Pictures and video inside the machines created with Kling AI.',
+    foot: 'Planet textures: Solar System Scope (CC BY 4.0). Pictures and video inside the machines and the simulator visualisation created with Kling AI.',
   },
   de: {
     path: 'de/', name: 'Deutsch',
@@ -125,7 +125,7 @@ export const langs = {
     work: {
       h: 'Was schon läuft',
       space: ['Sonnensystem 3D', 'Planeten, Monde, Sonden und die nächsten Sterne an ihren echten Positionen, genau jetzt. Zoomen Sie auf Prag oder fliegen Sie zur Andromedagalaxie. Die Oberfläche ist auf Tschechisch.', 'Hier starten', 'In neuem Fenster öffnen', 'Schließen'],
-      flight: ['Flugsimulator Europa', 'Start, Klappen, Fahrwerk und Landung über einer Satellitenkarte Europas. Noch in der Werkstatt, eine öffentliche Version folgt.', 'In Entwicklung'],
+      flight: ['Flugsimulator Europa', 'Start, Klappen, Fahrwerk und Landung über einer Satellitenkarte Europas. Noch in der Werkstatt, eine öffentliche Version folgt. Das Bild ist eine Visualisierung des Ziels.', 'In Entwicklung'],
       webs: 'Websites', visit: 'Website öffnen',
       desc: { wfg: 'Mein Angebot für Selbstständige und kleine Firmen: Website, Fotos und Grafik aus einer Hand.', pc: 'Mein Computerservice für Blansko, Boskovice und Umgebung.', bq: 'Pilates, Yoga, Reiki und Massage. Eine mehrsprachige Website.', kw: 'Ein Restaurant in Landsberg, in dem sich alles um die Kartoffel dreht.', pw: 'Persönliche Website einer Sängerin mit Diskografie und Fanshop.' },
       next: ['Das nächste Stück liegt auf der Werkbank.', 'Dieser Platz ist frei. Vielleicht für Ihres.'],
@@ -134,6 +134,6 @@ export const langs = {
       h: 'Was soll bei Ihnen in Gang kommen?', p: 'Schreiben Sie oder rufen Sie an. Sie sprechen direkt mit dem, der die Arbeit macht. Zu Hause bin ich in Olomučany bei Blansko in Tschechien.',
       mail: 'E-Mail schreiben', call: 'Anrufen', film: 'Die Buchstaben MAKEWORKS als bewegte Maschinen',
     },
-    foot: 'Planetentexturen: Solar System Scope (CC BY 4.0). Bilder und Video in den Maschinen mit Kling AI erstellt.',
+    foot: 'Planetentexturen: Solar System Scope (CC BY 4.0). Bilder und Video in den Maschinen und die Simulator-Visualisierung mit Kling AI erstellt.',
   },
 };
