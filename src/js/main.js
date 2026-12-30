@@ -1,5 +1,6 @@
 import * as THREE from 'three';
 import { LETTERS, TILES } from './letters.js';
+import { stateAt } from './scroll.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -7,6 +8,7 @@ const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
 const mix = (a, b, k) => a + (b - a) * k;
 const smooth = (a, b, x) => { const k = clamp((x - a) / (b - a)); return k * k * (3 - 2 * k); };
 const root = document.documentElement;
+const touch = matchMedia('(pointer: coarse)').matches;
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 
 /* ---------- vypínač strojů ---------- */
@@ -80,7 +82,7 @@ async function start() {
   const sun = new THREE.DirectionalLight('#fff', 2.1);
   sun.position.set(-7, 9, 13);
   sun.castShadow = true;
-  sun.shadow.mapSize.set(2048, 2048);
+  sun.shadow.mapSize.setScalar(touch ? 1024 : 2048);
   sun.shadow.bias = -0.0004; sun.shadow.normalBias = 0.03; sun.shadow.radius = 5;
   scene.add(sun, sun.target);
 
@@ -99,12 +101,12 @@ async function start() {
   scene.add(dot);
 
   /* ---------- rozvržení: mozaika kopíruje mřížku v CSS ---------- */
-  let W = 16, portrait = false, vh = 1, stops = [];
+  let W = 16, portrait = false, vh = 1, stops = [], pitch = 1, ratio = Math.min(devicePixelRatio, touch ? 2 : 1.75);
   const sections = $$('.stop'), hero = $('.hero');
   function layout() {
-    const w = hero.clientWidth, h = hero.clientHeight;
+    const w = canvas.clientWidth, h = canvas.clientHeight;
     vh = h;
-    renderer.setPixelRatio(Math.min(devicePixelRatio, w < 800 ? 2 : 1.75));
+    renderer.setPixelRatio(ratio);
     renderer.setSize(w, h, false);
     camera.aspect = w / h; camera.updateProjectionMatrix();
     W = H * camera.aspect; portrait = camera.aspect < 1;
@@ -122,9 +124,9 @@ async function start() {
     else { const c = cellAt(4); dot.position.set(c.x, c.y, 0); dot.scale.set(cw, ch, 1); }
     const c = sun.shadow.camera, e = Math.max(W, H) * 0.62;
     c.left = -e; c.right = e; c.top = e; c.bottom = -e; c.near = 1; c.far = 40; c.updateProjectionMatrix();
-    stops = sections.map(s => s.offsetTop);
+    stops = sections.map(s => s.offsetTop); pitch = hero.offsetHeight;
   }
-  new ResizeObserver(layout).observe(hero);
+  new ResizeObserver(layout).observe(canvas);
   layout();
 
   /* ---------- vstupy ---------- */
@@ -148,10 +150,27 @@ async function start() {
     });
   });
 
+  // I krátký swipe dojede na další písmeno: to, ze kterého se odchází, přestane na dobu gesta přitahovat zpět.
+  if (touch) {
+    const snaps = [hero, ...sections, $('#projekty')];
+    let startY = 0, decided = true;
+    addEventListener('touchstart', e => { startY = e.touches[0].clientY; decided = e.touches.length > 1; }, { passive: true });
+    addEventListener('touchmove', e => {
+      const d = startY - e.touches[0].clientY;
+      if (decided || Math.abs(d) < 4) return;
+      decided = true;
+      const last = snaps.at(-1), now = scrollY - d, cur = snaps.findIndex(s => Math.abs(s.offsetTop - now) < pitch / 2);
+      const swiping = cur >= 0 && !(snaps[cur] === last && d > 0);
+      snaps.forEach((s, i) => s.classList.toggle('leaving', swiping && i === cur));
+      root.classList.toggle('swiping', swiping);
+    }, { passive: true });
+  }
+
   let y = scrollY;
   function readScroll(dt) {
     const target = scrollY;
-    y = reduced.matches || Math.abs(target - y) > vh * 1.6 ? target : mix(y, target, 1 - Math.exp(-dt * 11));
+    // dotyk sleduje prst přímo, kolečko myši se jen lehce vyhladí
+    y = touch || reduced.matches || Math.abs(target - y) > vh * 1.6 ? target : mix(y, target, 1 - Math.exp(-dt * 20));
     if (jump) {
       jump.e = reduced.matches ? 1 : Math.min(1, jump.e + dt / 0.95);
       y = target;
@@ -159,12 +178,9 @@ async function start() {
       if (jump.e >= 1) jump = null;
       return s;
     }
-    let i = -1;
-    while (i + 1 < stops.length && stops[i + 1] - vh < y) i++;
-    if (i < 0) return { from: -1, to: -1, e: 1 };
-    let e = clamp((y - (stops[i] - vh)) / vh);
-    if (reduced.matches) e = e > 0.5 ? 1 : 0;
-    return { from: i - 1, to: i, e };
+    const s = stateAt(y, stops, pitch, touch ? 0.92 : 0.72);
+    if (reduced.matches) s.e = s.e > 0.5 ? 1 : 0;
+    return s;
   }
 
   /* ---------- HTML vrstva: texty, štítky, barva navigace ---------- */
@@ -175,8 +191,8 @@ async function start() {
   function dom(st) {
     bar.classList.toggle('solid', webs.getBoundingClientRect().top < 60 || (lead.classList.contains('live') && lead.getBoundingClientRect().top < 60));
     texts.forEach((el, i) => {
-      const o = i === st.to ? smooth(0.6, 0.96, st.e) : i === st.from ? 1 - smooth(0, 0.28, st.e) : 0;
-      el.style.opacity = o; el.style.visibility = o < 0.01 ? 'hidden' : '';
+      const o = i === st.to ? smooth(0.45, 0.85, st.e) : i === st.from ? 1 - smooth(0.02, 0.35, st.e) : 0;
+      el.style.opacity = o; el.style.visibility = o < 0.01 ? 'hidden' : 'visible';
     });
     const h = st.to < 0 ? 1 : st.from < 0 ? 1 - smooth(0, 0.2, st.e) : 0;
     heroUi.style.opacity = h; heroUi.style.visibility = h < 0.01 ? 'hidden' : '';
@@ -186,7 +202,7 @@ async function start() {
 
   /* ---------- umístění jednoho modulu; k = 0 v mozaice, 1 přes celou obrazovku ---------- */
   function place(o, k, fromZero, spin, intro) {
-    const c = o.cell, q = k * k * (3 - 2 * k), side = o.i % 2 ? 1 : -1;
+    const c = o.cell, q = k * (2 - k), side = o.i % 2 ? 1 : -1;
     const z0 = fromZero ? 0.0001 : 1;
     const fx = portrait ? 0 : side * W * 0.235, fy = portrait ? H * 0.2 : -H * 0.02;
     const fs = portrait ? Math.min(W * 0.84 / 3, H * 0.44 / 4) : Math.min(W * 0.42 / 3, H * 0.8 / 4);
@@ -202,10 +218,13 @@ async function start() {
 
   const works = $('#projekty');
   const timer = new THREE.Timer();
-  let time = 0, speed = running ? 1 : 0, introT = 0, vel = 0, prevY = scrollY, painted = false;
+  let slow = 0.016, time = 0, speed = running ? 1 : 0, introT = 0, vel = 0, prevY = scrollY, painted = false;
   function frame() {
     requestAnimationFrame(frame);
     const dt = Math.min(0.05, timer.update().getDelta());
+    // když zařízení nestíhá, ubere se rozlišení místo plynulosti
+    slow = mix(slow, dt, 0.05);
+    if (painted && slow > 0.021 && ratio > 1.25) { ratio = Math.max(1.25, ratio - 0.25); slow = 0.016; layout(); }
     const st = state = readScroll(dt);
     dom(st);
     if (focusNext && st.e === 1) { focusNext.focus({ preventScroll: true }); focusNext = null; } // až je nadpis viditelný
@@ -222,7 +241,6 @@ async function start() {
       o.energy = mix(o.energy, Math.max(o.hover, vel * 0.7), 0.08);
       o.m.update(time, dt * speed, o.energy);
     };
-    const spinOf = i => clamp((y - stops[i]) / Math.max(1, sections[i].offsetHeight - vh)) * 2 - 1;
 
     renderer.clear();
     if (st.e < 1 || st.to < 0) { // podklad: mozaika, nebo předchozí písmeno
@@ -234,13 +252,13 @@ async function start() {
           place(o, 0, false, 0, pop);
         });
         show(vis.map(o => o.i), true);
-      } else { const o = mods[st.from]; run(o); place(o, 1, false, 1, 1); show([st.from], false); }
+      } else { const o = mods[st.from]; run(o); place(o, 1, false, st.e, 1); show([st.from], false); }
       renderer.render(scene, camera);
       renderer.clearDepth();
     }
     if (st.to >= 0) {
       const o = mods[st.to];
-      run(o); place(o, st.e, st.from >= 0, spinOf(st.to), 1);
+      run(o); place(o, st.e, st.from >= 0, st.e - 1, 1);
       show([st.to], false);
       const bg = scene.background; scene.background = null;
       renderer.render(scene, camera);

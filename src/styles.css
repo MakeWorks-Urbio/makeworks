@@ -40,7 +40,15 @@ h2:focus { outline: none; }
 #power[aria-checked=true] i::after { transform: translateX(16px); }
 
 /* mozaika: stejná mřížka jako ve 3D scéně */
-.hero { height: 100vh; height: 100lvh; }
+:root { --pitch: 70vh; --pitch: 70lvh; } /* délka scrollu na jedno písmeno */
+@media (pointer: coarse) {
+  :root { scroll-snap-type: y proximity; }
+  .swiping { scroll-snap-type: y mandatory; }
+  .hero, .stop, #projekty { scroll-snap-align: start; scroll-snap-stop: always; }
+  .leaving { scroll-snap-align: none; }
+  .no-gl { scroll-snap-type: none; }
+}
+.hero { height: var(--pitch); }
 #hero-ui { position: fixed; inset: 0; height: 100vh; height: 100lvh; display: grid; grid-template: repeat(2, 1fr) / repeat(5, 1fr); }
 .tile { display: flex; align-items: end; padding: 0 clamp(12px, 1.3vw, 22px) clamp(10px, 1.6vh, 18px); color: var(--black); text-decoration: none; font-weight: 600; font-size: clamp(14px, 1.15vw, 18px); line-height: 1.15; }
 .tile[data-ink=light] { color: #fff; }
@@ -51,9 +59,9 @@ h2:focus { outline: none; }
 .say p { font-size: clamp(14px, 6.2cqw, 18px); line-height: 1.4; margin-top: .9em; }
 
 /* zastávky u písmen */
-.stop { height: 190vh; position: relative; }
-.stop:last-of-type { height: 240vh; }
-.copy { position: sticky; top: 0; height: 100vh; height: 100svh; display: grid; align-items: center; padding: 90px var(--pad) 60px; color: var(--black); pointer-events: none; }
+.stop { height: var(--pitch); }
+.stop.s8 { height: 100vh; height: 100lvh; }
+.copy { position: fixed; inset: 0 0 auto; visibility: hidden; height: 100vh; height: 100svh; display: grid; align-items: center; padding: 90px var(--pad) 60px; color: var(--black); pointer-events: none; }
 .stop[data-ink=light] .copy { color: #fff; }
 .copy > div { width: 46%; pointer-events: auto; }
 .stop:nth-of-type(even) .copy > div { margin-left: auto; }
@@ -139,8 +147,9 @@ footer a { margin-right: 18px; }
 /* bez WebGL: barevné plochy místo 3D */
 .no-gl :is(#scene, #power) { display: none; }
 .no-gl .bar { position: absolute; color: var(--black); }
+.no-gl .hero { height: 100vh; }
 .no-gl .stop { height: auto; }
-.no-gl .copy { position: static; height: auto; min-height: 60vh; }
+.no-gl .copy { position: static; visibility: visible; height: auto; min-height: 60vh; }
 .no-gl #hero-ui { position: absolute; }
 .no-gl :is(.t0, .s0) { background: var(--m); } .no-gl :is(.t1, .s1) { background: var(--a); } .no-gl :is(.t2, .s2) { background: var(--k); }
 .no-gl :is(.t3, .s3) { background: var(--e); } .no-gl :is(.t4, .s4) { background: var(--w); } .no-gl :is(.t5, .s5) { background: var(--o); }

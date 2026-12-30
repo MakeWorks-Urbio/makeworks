@@ -15,9 +15,10 @@ function page(code) {
   const href = c => (base + langs[c].path) || './';
   const tel = site.phone.replace(/\s/g, '');
   return `<!doctype html>
-<html lang="${code}" data-base="${base}" data-ink="dark">
+<html lang="${code}" data-base="${base}" data-ink="dark" class="no-gl">
 <head>
 <meta charset="utf-8">
+<script>document.documentElement.classList.remove('no-gl')</script>
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>${esc(t.title)}</title>
 <meta name="description" content="${esc(t.desc)}">
