@@ -58,6 +58,7 @@ async function start() {
   Object.assign(lens, { src: base + 'img/lens.mp4', muted: true, loop: true, playsInline: true, preload: 'none' });
   const images = { film, pages, planets, photo, lens };
 
+  await window.introDone; // sestavení scény na chvíli zabere procesor, animace loga by se trhala
   const canvas = $('#scene');
   const renderer = new THREE.WebGLRenderer({ canvas, antialias: true, powerPreference: 'high-performance' });
   renderer.toneMapping = THREE.NeutralToneMapping;
@@ -306,9 +307,9 @@ async function start() {
     const wantLens = running && (st.to === 5 || st.from === 5);
     if (wantLens && lens.paused) lens.play().catch(() => {});
     if (!wantLens && !lens.paused) lens.pause();
-    if (!painted) { painted = true; root.classList.add('ready'); }
+    if (!painted) { painted = true; root.classList.add('ready'); root.classList.remove('intro'); }
   }
   requestAnimationFrame(frame);
 }
 
-start().catch(err => { console.error(err); root.classList.add('no-gl'); });
+start().catch(err => { console.error(err); root.classList.add('no-gl'); root.classList.remove('intro'); });

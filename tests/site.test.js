@@ -47,3 +47,13 @@ test('obrázky a videa, které si bere scéna, jsou v buildu', () => {
   const js = readdirSync('src/js').map(f => readFileSync(`src/js/${f}`, 'utf8')).join('');
   for (const [u] of js.matchAll(/img\/[\w/]+\.(webp|mp4)/g)) assert.ok(existsSync(`dist/${u}`), u);
 });
+
+test('úvodní animace je v buildu a čeká se na ni přesně po její délku', () => {
+  const svg = readFileSync('dist/img/intro.svg', 'utf8');
+  const end = Math.max(...[...svg.matchAll(/begin="([\d.]+)s" dur="([\d.]+)s"/g)].map(m => +m[1] + +m[2]));
+  for (const [, file, html] of pages) {
+    assert.ok(existsSync(join(dirname(file), html.match(/img\.src = '([^']+)'/)[1])), file);
+    const wait = html.match(/setTimeout\(done, (\d+)\)/)[1] / 1000;
+    assert.ok(wait >= end && wait < end + 0.2, `${wait} s × ${end} s`);
+  }
+});

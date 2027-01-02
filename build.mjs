@@ -9,6 +9,23 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const nb = s => esc(s).replace(/(^|[\s(])([ksvzouaiKSVZOUAI]) /g, '$1$2\u00a0');
 const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
 const logo = readFileSync('src/img/logo.svg', 'utf8').trim().replace(/ aria-label='[^']*'/, ' aria-hidden="true"');
+// Úvodní animace loga: jednou za návštěvu, klepnutí nebo klávesa ji přeskočí. Scéna se sestavuje až po ní (window.introDone).
+const intro = base => `<div id="intro" aria-hidden="true"></div>
+<script>{
+  const root = document.documentElement;
+  let seen = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  try { seen ||= sessionStorage.intro; sessionStorage.intro = 1; } catch {}
+  if (!seen) window.introDone = new Promise(done => {
+    root.classList.add('intro');
+    const img = new Image(), skip = () => { root.classList.remove('intro'); done(); };
+    img.onload = () => setTimeout(done, 3000); // délka animace
+    img.onerror = skip;
+    img.src = '${base}img/intro.svg';
+    document.getElementById('intro').append(img);
+    for (const e of ['pointerdown', 'keydown']) addEventListener(e, skip, { once: true });
+    setTimeout(skip, 9000); // pojistka, kdyby se scéna nenačetla
+  });
+}</script>`;
 const hasFilm = existsSync('src/img/film.mp4');
 
 function page(code) {
@@ -38,6 +55,7 @@ ${Object.entries(langs).map(([c, l]) => `<link rel="alternate" hreflang="${c}" h
 <link rel="stylesheet" href="${base}styles.css">
 </head>
 <body>
+${intro(base)}
 <a class="skip" href="#projekty">${esc(t.skip)}</a>
 <canvas id="scene" aria-hidden="true"></canvas>
 
