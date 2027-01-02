@@ -9,13 +9,11 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 const nb = s => esc(s).replace(/(^|[\s(])([ksvzouaiKSVZOUAI]) /g, '$1$2\u00a0');
 const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
 const logo = readFileSync('src/img/logo.svg', 'utf8').trim().replace(/ aria-label='[^']*'/, ' aria-hidden="true"');
-// Úvodní animace loga: jednou za návštěvu, klepnutí nebo klávesa ji přeskočí. Scéna se sestavuje až po ní (window.introDone).
+// Úvodní animace loga při každém načtení stránky, klepnutí nebo klávesa ji přeskočí. Scéna se sestavuje až po ní (window.introDone).
 const intro = base => `<div id="intro" aria-hidden="true"></div>
 <script>{
   const root = document.documentElement;
-  let seen = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  try { seen ||= sessionStorage.intro; sessionStorage.intro = 1; } catch {}
-  if (!seen) window.introDone = new Promise(done => {
+  if (!matchMedia('(prefers-reduced-motion: reduce)').matches) window.introDone = new Promise(done => {
     root.classList.add('intro');
     const img = new Image(), skip = () => { root.classList.remove('intro'); done(); };
     img.onload = () => setTimeout(done, 3000); // délka animace
