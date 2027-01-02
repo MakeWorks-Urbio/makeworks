@@ -32,10 +32,8 @@ h2:focus { outline: none; }
 .bar > * { pointer-events: auto; display: flex; align-items: center; gap: 18px; }
 .bar a { text-decoration: none; padding-block: 10px; }
 .bar nav a:hover, .bar [aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 5px; }
-/* logo na plném štítku v rohu: čitelné na každé dlaždici */
-.bar .brand > a { background: var(--ink); color: #fff; padding: 16px var(--pad) 12px; width: 20vw; min-width: 220px; transition: background .3s, color .3s; }
-:root[data-ink=light] .bar:not(.solid) .brand > a { color: var(--black); }
-.bar.solid .brand > a { background: var(--black); }
+/* logo na černém štítku v rohu: čitelné na každé dlaždici */
+.bar .brand > a { background: var(--black); padding: 16px var(--pad) 12px; width: 20vw; min-width: 220px; }
 .brand svg { display: block; width: 100%; height: auto; }
 .langs { display: flex; gap: 10px; }
 #power { width: 44px; height: 44px; margin: 0 -4px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; }

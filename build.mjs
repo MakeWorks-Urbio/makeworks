@@ -8,7 +8,7 @@ const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;',
 // krátké předložky a spojky nenechávat na konci řádku
 const nb = s => esc(s).replace(/(^|[\s(])([ksvzouaiKSVZOUAI]) /g, '$1$2\u00a0');
 const ext = u => /^https?:/.test(u) ? ' target="_blank" rel="noopener"' : '';
-const logo = readFileSync('src/img/logo.svg', 'utf8').trim().replace(/<title>.*<\/title>/, '').replace(' fill="#14150f"', ' fill="currentColor" aria-hidden="true"');
+const logo = readFileSync('src/img/logo.svg', 'utf8').trim().replace(/ aria-label='[^']*'/, ' aria-hidden="true"');
 const hasFilm = existsSync('src/img/film.mp4');
 
 function page(code) {
