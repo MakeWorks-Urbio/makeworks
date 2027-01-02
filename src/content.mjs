@@ -26,7 +26,7 @@ export const projects = {
   second: { id: 'flight', img: 'flight' },
   apps: [
     { id: 'posta', img: 'posta' },
-    { id: 'pic', img: 'pic' },
+    { id: 'shotroom', img: 'shotroom' },
   ],
   webs: [
     { id: 'wfg', img: 'wfg', name: 'WebFotoGrafika', url: WFG },
@@ -66,7 +66,7 @@ export const langs = {
       apps: 'Aplikace',
       app: {
         posta: ['Pošta', 'E-mailový klient pro Mac. Všechny účty v jedné schránce, štítky, pravidla a zprávy, které se vrátí, až na ně budete mít čas. Zprávy na obrázku jsou smyšlené.'],
-        pic: ['PIC App', 'Správce produktových fotek. Celou složku naráz zmenší, sjednotí a zbaví pozadí. Fotky přitom neopustí počítač.'],
+        shotroom: ['ShotRoom', 'Správce a prohlížeč fotografií pro Mac. Fotky v něm ohodnotíte hvězdičkami, označíte štítky a klíčovými slovy a roztřídíte do kolekcí. Zvládne i RAW, PSD a video.'],
       },
       webs: 'Weby', visit: 'Otevřít web',
       desc: { wfg: 'Moje služba pro živnostníky a malé firmy: web, fotky a grafika od jednoho člověka.', pc: 'Můj servis počítačů pro Blansko, Boskovice a okolí.', bq: 'Pilates, jóga, reiki a masáže. Vícejazyčný web.', kw: 'Restaurace v německém Landsbergu, kde se všechno točí kolem brambor.', pw: 'Osobní web zpěvačky s diskografií a fan shopem.', genex: 'Velkoobchod s domácími potřebami a varným sklem SIMAX.' },
@@ -105,7 +105,7 @@ export const langs = {
       apps: 'Apps',
       app: {
         posta: ['Pošta', 'An email client for Mac. All accounts in one inbox, labels, rules and messages that come back when you have time for them. The interface is in Czech and the messages in the picture are made up.'],
-        pic: ['PIC App', 'A product photo manager. It resizes, unifies and removes the background from a whole folder at once. The photos never leave the computer. The interface is in Czech.'],
+        shotroom: ['ShotRoom', 'A photo manager and viewer for Mac. Rate photos with stars, tag them with labels and keywords and sort them into collections. It handles RAW, PSD and video too. The interface is in Czech.'],
       },
       webs: 'Websites', visit: 'Open website',
       desc: { wfg: 'My service for sole traders and small firms: website, photos and graphics from one person.', pc: 'My computer repair service for Blansko, Boskovice and the area.', bq: 'Pilates, yoga, reiki and massage. A multilingual website.', kw: 'A restaurant in Landsberg, Germany, where everything revolves around the potato.', pw: 'A singer’s personal website with discography and fan shop.', genex: 'A Czech wholesaler of household goods and SIMAX heat-resistant glass.' },
@@ -144,7 +144,7 @@ export const langs = {
       apps: 'Apps',
       app: {
         posta: ['Pošta', 'Ein E-Mail-Programm für den Mac. Alle Konten in einem Posteingang, Labels, Regeln und Nachrichten, die wiederkommen, wenn Sie Zeit dafür haben. Die Oberfläche ist auf Tschechisch, die Nachrichten im Bild sind erfunden.'],
-        pic: ['PIC App', 'Verwaltung für Produktfotos. Verkleinert, vereinheitlicht und stellt einen ganzen Ordner auf einmal frei. Die Fotos verlassen dabei den Computer nicht. Die Oberfläche ist auf Tschechisch.'],
+        shotroom: ['ShotRoom', 'Fotoverwaltung und Bildbetrachter für den Mac. Fotos mit Sternen bewerten, mit Etiketten und Stichwörtern versehen und in Sammlungen ordnen. Auch RAW, PSD und Video. Die Oberfläche ist auf Tschechisch.'],
       },
       webs: 'Websites', visit: 'Website öffnen',
       desc: { wfg: 'Mein Angebot für Selbstständige und kleine Firmen: Website, Fotos und Grafik aus einer Hand.', pc: 'Mein Computerservice für Blansko, Boskovice und Umgebung.', bq: 'Pilates, Yoga, Reiki und Massage. Eine mehrsprachige Website.', kw: 'Ein Restaurant in Landsberg, in dem sich alles um die Kartoffel dreht.', pw: 'Persönliche Website einer Sängerin mit Diskografie und Fanshop.', genex: 'Tschechischer Großhandel für Haushaltswaren und hitzebeständiges SIMAX-Glas.' },
