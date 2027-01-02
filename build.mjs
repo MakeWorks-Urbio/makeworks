@@ -44,7 +44,7 @@ ${Object.entries(langs).map(([c, l]) => `<link rel="alternate" hreflang="${c}" h
 <header class="bar">
   <div class="brand">
     <a href="#top" aria-label="MakeWorks – Technology &amp; Creative Studio">${logo}</a>
-    <button id="power" type="button" role="switch" aria-checked="true" aria-label="${esc(t.power)}" title="${esc(t.power)}"><i></i></button>
+    <button id="power" type="button" aria-label="${esc(t.power[0])}" title="${esc(t.power[0])}" data-play="${esc(t.power[1])}" data-pause="${esc(t.power[0])}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="pause" d="M6 4h4.5v16H6zM13.5 4H18v16h-4.5z"/><path class="play" d="M7 3.5v17L21 12z"/></svg></button>
   </div>
   <nav>
     <a class="wide" href="#projekty">${esc(t.nav.work)}</a>
@@ -95,6 +95,17 @@ ${letters.map((l, i) => { const [h, p, a] = t.stops[i]; return `<section class="
       <p>${nb(w.flight[1])}</p>
       <p class="state">${esc(w.flight[2])}</p>
     </div>
+  </section>
+
+  <section class="webs apps">
+    <h2>${esc(w.apps)}</h2>
+    <ul>
+      ${projects.apps.map(p => `<li>
+        <img src="${base}img/work/${p.img}.webp" width="1440" height="900" alt="" loading="lazy">
+        <h3>${esc(w.app[p.id][0])}</h3>
+        <p>${nb(w.app[p.id][1])}</p>
+      </li>`).join('\n      ')}
+    </ul>
   </section>
 
   <section class="webs">

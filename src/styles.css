@@ -37,9 +37,8 @@ h2:focus { outline: none; }
 .brand svg { display: block; width: 100%; height: auto; }
 .langs { display: flex; gap: 10px; }
 #power { width: 44px; height: 44px; margin: 0 -4px; padding: 0; border: 0; background: none; color: inherit; cursor: pointer; display: grid; place-items: center; }
-#power i { width: 36px; height: 20px; border-radius: 10px; border: 2px solid currentColor; position: relative; }
-#power i::after { content: ""; position: absolute; inset: 2px auto 2px 2px; width: 12px; border-radius: 50%; background: currentColor; transition: transform .25s cubic-bezier(.3, 1.6, .6, 1); }
-#power[aria-checked=true] i::after { transform: translateX(16px); }
+#power svg { width: 22px; height: 22px; fill: currentColor; }
+#power.off .pause, #power:not(.off) .play { display: none; }
 
 /* mozaika: stejná mřížka jako ve 3D scéně */
 :root { --pitch: 70vh; --pitch: 70lvh; } /* délka scrollu na jedno písmeno */
@@ -103,7 +102,8 @@ h2:focus { outline: none; }
 .webs ul { display: grid; grid-template-columns: repeat(12, 1fr); gap: clamp(48px, 7vw, 110px) clamp(18px, 2.4vw, 40px); }
 .w0 { grid-column: span 7; } .w1 { grid-column: span 5; align-self: end; }
 .w2 { grid-column: span 4; } .w3 { grid-column: span 8; }
-.w4 { grid-column: span 6; } .next { grid-column: span 6; }
+.w4 { grid-column: span 6; } .w5 { grid-column: span 6; } .next { grid-column: 1 / -1; }
+.apps { padding-bottom: 0; } .apps li { grid-column: span 6; }
 .webs li a { text-decoration: none; display: block; }
 .webs img { width: 100%; aspect-ratio: 16 / 10; object-fit: cover; object-position: top; border-radius: 10px; transition: transform .45s cubic-bezier(.2, .8, .2, 1); }
 .webs a:hover img { transform: translateY(-8px); }

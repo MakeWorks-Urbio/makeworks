@@ -15,7 +15,11 @@ const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 /* ---------- vypínač strojů ---------- */
 const power = $('#power');
 let running = !reduced.matches;
-const showPower = () => power.setAttribute('aria-checked', running);
+const showPower = () => {
+  power.classList.toggle('off', !running);
+  power.title = running ? power.dataset.pause : power.dataset.play;
+  power.setAttribute('aria-label', power.title);
+};
 power.addEventListener('click', () => { running = !running; showPower(); });
 showPower();
 

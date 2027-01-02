@@ -18,6 +18,7 @@ test('každé písmeno má název a text, odkaz má popisek', () => {
     assert.equal(t.tiles.length, 9);
     letters.forEach((l, i) => assert.equal(t.stops[i].length, l.link ? 3 : 2, l.id));
     projects.webs.forEach(p => assert.ok(t.work.desc[p.id], p.id));
+    projects.apps.forEach(p => assert.equal(t.work.app[p.id].length, 2, p.id));
   }
 });
 

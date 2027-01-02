@@ -24,12 +24,17 @@ export const letters = [
 export const projects = {
   lead: { id: 'space', img: 'space', url: 'https://makeworks-urbio.github.io/3D_space/', live: true },
   second: { id: 'flight', img: 'flight' },
+  apps: [
+    { id: 'posta', img: 'posta' },
+    { id: 'pic', img: 'pic' },
+  ],
   webs: [
     { id: 'wfg', img: 'wfg', name: 'WebFotoGrafika', url: WFG },
     { id: 'pc', img: 'opc', name: 'Opravím počítač', url: PC },
     { id: 'bq', img: 'bq', name: 'Balance Quelle', url: 'https://balance-quelle.com' },
     { id: 'kw', img: 'kw', name: 'Das Kartoffelwerk', url: 'https://das-kartoffelwerk.de' },
     { id: 'pw', img: 'pw', name: 'Petra Wallner', url: 'https://petrawallner.eu' },
+    { id: 'genex', img: 'genex', name: 'GENEX VS', url: 'https://genexvs.cz' },
   ],
 };
 
@@ -39,7 +44,7 @@ export const langs = {
     title: 'MakeWorks – Technology & Creative Studio',
     desc: 'Weby, aplikace, foto, video, tisk, IT servis a 3D experimenty. Dílna, kde každé písmeno funguje.',
     skip: 'Přeskočit na projekty', nav: { work: 'Projekty', contact: 'Kontakt', langs: 'Jazyk' },
-    power: 'Animace strojů',
+    power: ['Pozastavit animace', 'Spustit animace'],
     h1: 'Technologie. Kreativita. Funkční řešení.',
     intro: 'Tvořím věci, které fungují. Klikněte na kterékoli písmeno.',
     tiles: ['Video', 'Automatizace', 'Aplikace', 'IT servis', 'Weby', 'Foto', 'Grafika a tisk', 'Postprodukce', '3D a vesmír'],
@@ -58,8 +63,13 @@ export const langs = {
       h: 'Co už běží',
       space: ['Sluneční soustava 3D', 'Planety, měsíce, sondy i nejbližší hvězdy na svých skutečných místech, právě teď. Přibližte si Prahu nebo odleťte ke galaxii v Andromedě.', 'Spustit tady', 'Otevřít v novém okně', 'Zavřít'],
       flight: ['Letecký simulátor Evropa', 'Vzlet, klapky, podvozek a přistání nad satelitní mapou Evropy. Zatím ho ladím v dílně, veřejná verze přijde. Obrázek je ilustrace.', 'Ve vývoji'],
+      apps: 'Aplikace',
+      app: {
+        posta: ['Pošta', 'E-mailový klient pro Mac. Všechny účty v jedné schránce, štítky, pravidla a zprávy, které se vrátí, až na ně budete mít čas. Zprávy na obrázku jsou smyšlené.'],
+        pic: ['PIC App', 'Správce produktových fotek. Celou složku naráz zmenší, sjednotí a zbaví pozadí. Fotky přitom neopustí počítač.'],
+      },
       webs: 'Weby', visit: 'Otevřít web',
-      desc: { wfg: 'Moje služba pro živnostníky a malé firmy: web, fotky a grafika od jednoho člověka.', pc: 'Můj servis počítačů pro Blansko, Boskovice a okolí.', bq: 'Pilates, jóga, reiki a masáže. Vícejazyčný web.', kw: 'Restaurace v německém Landsbergu, kde se všechno točí kolem brambor.', pw: 'Osobní web zpěvačky s diskografií a fan shopem.' },
+      desc: { wfg: 'Moje služba pro živnostníky a malé firmy: web, fotky a grafika od jednoho člověka.', pc: 'Můj servis počítačů pro Blansko, Boskovice a okolí.', bq: 'Pilates, jóga, reiki a masáže. Vícejazyčný web.', kw: 'Restaurace v německém Landsbergu, kde se všechno točí kolem brambor.', pw: 'Osobní web zpěvačky s diskografií a fan shopem.', genex: 'Velkoobchod s domácími potřebami a varným sklem SIMAX.' },
       next: ['Další kus je na ponku.', 'Tohle místo je volné. Třeba pro ten váš.'],
     },
     contact: {
@@ -73,7 +83,7 @@ export const langs = {
     title: 'MakeWorks – Technology & Creative Studio',
     desc: 'Websites, apps, photo, video, print, IT support and 3D experiments. A workshop where every letter works.',
     skip: 'Skip to projects', nav: { work: 'Projects', contact: 'Contact', langs: 'Language' },
-    power: 'Machine animation',
+    power: ['Pause animations', 'Play animations'],
     h1: 'Technology. Creativity. Solutions that work.',
     intro: 'I make things that work. Click any letter.',
     tiles: ['Video', 'Automation', 'Apps', 'IT support', 'Websites', 'Photo', 'Design and print', 'Post-production', '3D and space'],
@@ -92,8 +102,13 @@ export const langs = {
       h: 'Already running',
       space: ['Solar System 3D', 'Planets, moons, probes and the nearest stars in their true positions, right now. Zoom in on Prague or fly out to the Andromeda galaxy. The interface is in Czech.', 'Launch it here', 'Open in a new window', 'Close'],
       flight: ['Flight Simulator Europe', 'Take-off, flaps, landing gear and touchdown over a satellite map of Europe. Still being tuned in the workshop, with a public version to come. The picture is an illustration.', 'In development'],
+      apps: 'Apps',
+      app: {
+        posta: ['Pošta', 'An email client for Mac. All accounts in one inbox, labels, rules and messages that come back when you have time for them. The interface is in Czech and the messages in the picture are made up.'],
+        pic: ['PIC App', 'A product photo manager. It resizes, unifies and removes the background from a whole folder at once. The photos never leave the computer. The interface is in Czech.'],
+      },
       webs: 'Websites', visit: 'Open website',
-      desc: { wfg: 'My service for sole traders and small firms: website, photos and graphics from one person.', pc: 'My computer repair service for Blansko, Boskovice and the area.', bq: 'Pilates, yoga, reiki and massage. A multilingual website.', kw: 'A restaurant in Landsberg, Germany, where everything revolves around the potato.', pw: 'A singer’s personal website with discography and fan shop.' },
+      desc: { wfg: 'My service for sole traders and small firms: website, photos and graphics from one person.', pc: 'My computer repair service for Blansko, Boskovice and the area.', bq: 'Pilates, yoga, reiki and massage. A multilingual website.', kw: 'A restaurant in Landsberg, Germany, where everything revolves around the potato.', pw: 'A singer’s personal website with discography and fan shop.', genex: 'A Czech wholesaler of household goods and SIMAX heat-resistant glass.' },
       next: ['The next piece is on the bench.', 'This spot is free. Perhaps for yours.'],
     },
     contact: {
@@ -107,7 +122,7 @@ export const langs = {
     title: 'MakeWorks – Technology & Creative Studio',
     desc: 'Websites, Apps, Foto, Video, Druck, IT-Service und 3D-Experimente. Eine Werkstatt, in der jeder Buchstabe funktioniert.',
     skip: 'Zu den Projekten springen', nav: { work: 'Projekte', contact: 'Kontakt', langs: 'Sprache' },
-    power: 'Animation der Maschinen',
+    power: ['Animationen anhalten', 'Animationen starten'],
     h1: 'Technik. Kreativität. Lösungen, die funktionieren.',
     intro: 'Ich mache Dinge, die laufen. Klicken Sie auf einen Buchstaben.',
     tiles: ['Video', 'Automation', 'Apps', 'IT-Service', 'Websites', 'Foto', 'Grafik und Druck', 'Postproduktion', '3D und Weltraum'],
@@ -126,8 +141,13 @@ export const langs = {
       h: 'Was schon läuft',
       space: ['Sonnensystem 3D', 'Planeten, Monde, Sonden und die nächsten Sterne an ihren echten Positionen, genau jetzt. Zoomen Sie auf Prag oder fliegen Sie zur Andromedagalaxie. Die Oberfläche ist auf Tschechisch.', 'Hier starten', 'In neuem Fenster öffnen', 'Schließen'],
       flight: ['Flugsimulator Europa', 'Start, Klappen, Fahrwerk und Landung über einer Satellitenkarte Europas. Noch in der Werkstatt, eine öffentliche Version folgt. Das Bild ist eine Illustration.', 'In Entwicklung'],
+      apps: 'Apps',
+      app: {
+        posta: ['Pošta', 'Ein E-Mail-Programm für den Mac. Alle Konten in einem Posteingang, Labels, Regeln und Nachrichten, die wiederkommen, wenn Sie Zeit dafür haben. Die Oberfläche ist auf Tschechisch, die Nachrichten im Bild sind erfunden.'],
+        pic: ['PIC App', 'Verwaltung für Produktfotos. Verkleinert, vereinheitlicht und stellt einen ganzen Ordner auf einmal frei. Die Fotos verlassen dabei den Computer nicht. Die Oberfläche ist auf Tschechisch.'],
+      },
       webs: 'Websites', visit: 'Website öffnen',
-      desc: { wfg: 'Mein Angebot für Selbstständige und kleine Firmen: Website, Fotos und Grafik aus einer Hand.', pc: 'Mein Computerservice für Blansko, Boskovice und Umgebung.', bq: 'Pilates, Yoga, Reiki und Massage. Eine mehrsprachige Website.', kw: 'Ein Restaurant in Landsberg, in dem sich alles um die Kartoffel dreht.', pw: 'Persönliche Website einer Sängerin mit Diskografie und Fanshop.' },
+      desc: { wfg: 'Mein Angebot für Selbstständige und kleine Firmen: Website, Fotos und Grafik aus einer Hand.', pc: 'Mein Computerservice für Blansko, Boskovice und Umgebung.', bq: 'Pilates, Yoga, Reiki und Massage. Eine mehrsprachige Website.', kw: 'Ein Restaurant in Landsberg, in dem sich alles um die Kartoffel dreht.', pw: 'Persönliche Website einer Sängerin mit Diskografie und Fanshop.', genex: 'Tschechischer Großhandel für Haushaltswaren und hitzebeständiges SIMAX-Glas.' },
       next: ['Das nächste Stück liegt auf der Werkbank.', 'Dieser Platz ist frei. Vielleicht für Ihres.'],
     },
     contact: {
