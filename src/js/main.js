@@ -264,7 +264,6 @@ async function start() {
     // když zařízení nestíhá, ubere se rozlišení místo plynulosti
     const slow = frameTime(pace, real);
     if (painted && ++frames % 40 === 0 && tuneRatio(quality, slow)) { layout(); sun.castShadow = !quality.plain; }
-    renderer.shadowMap.autoUpdate = !quality.before || frames % 2 === 0; // na slabší grafice stíny jen každý druhý snímek
     const st = state = readScroll(dt);
     dom(st);
     if (focusNext && st.e === 1) { focusNext.focus({ preventScroll: true }); focusNext = null; } // až je nadpis viditelný

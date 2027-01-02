@@ -57,3 +57,8 @@ test('úvodní animace je v buildu a čeká se na ni přesně po její délku', 
     assert.ok(wait >= end && wait < end + 0.2, `${wait} s × ${end} s`);
   }
 });
+
+test('stíny se počítají v každém snímku', () => {
+  // v Safari na iPhonu stíny v přeskočeném snímku zmizí a celá mozaika pak bliká
+  assert.doesNotMatch(readFileSync('src/js/main.js', 'utf8'), /shadowMap\.autoUpdate/);
+});
