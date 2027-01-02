@@ -52,7 +52,8 @@ test('úvodní animace je v buildu a čeká se na ni přesně po její délku', 
   const svg = readFileSync('dist/img/intro.svg', 'utf8');
   const end = Math.max(...[...svg.matchAll(/begin="([\d.]+)s" dur="([\d.]+)s"/g)].map(m => +m[1] + +m[2]));
   for (const [, file, html] of pages) {
-    assert.ok(existsSync(join(dirname(file), html.match(/img\.src = '([^']+)'/)[1])), file);
+    assert.ok(existsSync(join(dirname(file), html.match(/fetch\('([^']+intro\.svg)'\)/)[1])), file);
+    assert.match(html, /img\.src = URL\.createObjectURL/, 'animace musí po obnovení stránky začít od začátku');
     const wait = html.match(/setTimeout\(done, (\d+)\)/)[1] / 1000;
     assert.ok(wait >= end && wait < end + 0.2, `${wait} s × ${end} s`);
   }

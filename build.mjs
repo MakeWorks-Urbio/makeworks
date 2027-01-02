@@ -16,9 +16,10 @@ const intro = base => `<div id="intro" aria-hidden="true"></div>
   if (!matchMedia('(prefers-reduced-motion: reduce)').matches) window.introDone = new Promise(done => {
     root.classList.add('intro');
     const img = new Image(), skip = () => { root.classList.remove('intro'); done(); };
-    img.onload = () => setTimeout(done, 3000); // délka animace
+    img.onload = () => setTimeout(done, 2000); // délka animace
     img.onerror = skip;
-    img.src = '${base}img/intro.svg';
+    // pokaždé nová adresa: stejný obrázek z mezipaměti by po obnovení stránky pokračoval tam, kde animace skončila
+    fetch('${base}img/intro.svg').then(r => r.blob()).then(b => { img.src = URL.createObjectURL(b); }).catch(skip);
     document.getElementById('intro').append(img);
     for (const e of ['pointerdown', 'keydown']) addEventListener(e, skip, { once: true });
     setTimeout(skip, 9000); // pojistka, kdyby se scéna nenačetla
