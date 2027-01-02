@@ -242,12 +242,14 @@ function E() {
     group.add(d); drawers.push(d);
   });
   const on = new THREE.Color('#a8ff74'), off = new THREE.Color('#1c4a35'), amber = new THREE.Color('#ffb02e');
+  let ph = 0; // fáze se sčítá; t * (1 + e) by po delším běhu při každé změně e přeskakovalo
   return {
     group,
     update(t, dt, e) {
       fans.forEach((f, i) => { f.rotation.z -= dt * (3 + i + e * 12); });
       drawers.forEach((d, i) => { d.position.x = -0.45 + Math.max(0, Math.sin(t * 0.7 + i * 2.1)) ** 3 * 0.12; });
-      leds.forEach(l => l.m.color.copy(Math.sin(t * l.s * (1 + e) + l.o) > -0.2 ? (l.warn ? amber : on) : off));
+      ph += dt * (1 + e);
+      leds.forEach(l => l.m.color.copy(Math.sin(ph * l.s + l.o) > -0.2 ? (l.warn ? amber : on) : off));
     },
   };
 }
@@ -404,13 +406,15 @@ function R() {
   for (let i = 0; i < 3; i++) { const a = i * TAU / 3; add(roll, disc(0.045, 0.06, 24), std('#1b1a1c'), Math.cos(a) * 0.11, Math.sin(a) * 0.11, 0.92); }
   group.add(roll);
   const inks = ['#00a5d9', '#e4007f', '#ffe100', '#1b1a1c'].map((c, i) => add(group, disc(0.15, 0.4, 48), std(c, { roughness: 0.2, clearcoat: 1 }), -1.07, 1.35 - i * 0.44, 0.6));
+  let ph = 0;
   return {
     group,
     update(t, dt, e) {
       const v = dt * (0.35 + e * 1.3);
       roll.rotation.z -= v * 1.4;
       sheet.offset.y = (sheet.offset.y + v * 0.35) % 1;
-      inks.forEach((k, i) => { k.position.z = 0.6 + Math.sin(t * 2.2 * (1 + e) - i * 0.9) * 0.08; });
+      ph += dt * 2.2 * (1 + e);
+      inks.forEach((k, i) => { k.position.z = 0.6 + Math.sin(ph - i * 0.9) * 0.08; });
     },
   };
 }
