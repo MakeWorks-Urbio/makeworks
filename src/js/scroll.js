@@ -18,6 +18,13 @@ export function spring(s, dt, w = 6.5) {
   return s;
 }
 
+// Průměrná doba snímku (s). Ojedinělé zaseknutí, třeba návrat do panelu, se nepočítá; trvalé zpomalení ano.
+export function frameTime(s, real) {
+  if (real < s.avg * 3 || s.last >= s.avg * 3) s.avg += (Math.min(real, s.avg * 3) - s.avg) * 0.12;
+  s.last = real;
+  return s.avg;
+}
+
 // Rozlišení 3D podle naměřené doby snímku (s). Když snížení nepomohlo, brzdí něco jiného (třeba 30 Hz displej) a vrací se zpět.
 export function tuneRatio(q, frame) {
   if (q.locked || frame < 0.021) return false;

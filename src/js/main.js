@@ -1,6 +1,6 @@
 import * as THREE from 'three';
 import { LETTERS, TILES } from './letters.js';
-import { nextStop, spring, stateAt, tuneRatio } from './scroll.js';
+import { frameTime, nextStop, spring, stateAt, tuneRatio } from './scroll.js';
 
 const $ = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -251,12 +251,13 @@ async function start() {
 
   const works = $('#projekty');
   const timer = new THREE.Timer();
-  let slow = 0.016, frames = 0, time = 0, speed = running ? 1 : 0, introT = 0, vel = 0, prevY = scrollY, painted = false;
+  const pace = { avg: 0.016, last: 0 };
+  let frames = 0, time = 0, speed = running ? 1 : 0, introT = 0, vel = 0, prevY = scrollY, painted = false;
   function frame() {
     requestAnimationFrame(frame);
     const real = timer.update().getDelta(), dt = Math.min(0.1, real);
     // když zařízení nestíhá, ubere se rozlišení místo plynulosti
-    slow = mix(slow, Math.min(0.5, real), 0.12);
+    const slow = frameTime(pace, real);
     if (painted && ++frames % 40 === 0 && tuneRatio(quality, slow)) { layout(); sun.castShadow = !quality.plain; }
     renderer.shadowMap.autoUpdate = !quality.before || frames % 2 === 0; // na slabší grafice stíny jen každý druhý snímek
     const st = state = readScroll(dt);

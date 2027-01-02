@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { nextStop, spring, stateAt, tuneRatio } from '../src/js/scroll.js';
+import { frameTime, nextStop, spring, stateAt, tuneRatio } from '../src/js/scroll.js';
 
 const pitch = 600, stops = Array.from({ length: 9 }, (_, i) => (i + 1) * pitch);
 
@@ -53,4 +53,15 @@ test('když nestačí ani nejnižší rozlišení, vypnou se stíny', () => {
   assert.equal(q.ratio, 0.6);
   assert.equal(q.plain, true);
   assert.equal(tuneRatio(q, 0.05), false);
+});
+
+test('zaseknutí po nečinnosti rozlišení nesníží, trvale pomalá grafika ano', () => {
+  const run = list => { const s = { avg: 1 / 60, last: 0 }, q = { ratio: 1 }; for (const f of list) tuneRatio(q, frameTime(s, f)); return q.ratio; };
+  const ok = Array(60).fill(1 / 60);
+  for (const stall of [0.1, 0.9, 3600]) assert.equal(run([...ok, stall, ...ok, stall, ...ok]), 1);
+  for (const weak of [0.033, 0.05, 0.2, 1]) { // tady už rozhoduje průměr, ne jednotlivé snímky
+    const s = { avg: 1 / 60, last: 0 };
+    for (let i = 0; i < 40; i++) frameTime(s, weak);
+    assert.ok(tuneRatio({ ratio: 1 }, s.avg), `${weak} s`);
+  }
 });
